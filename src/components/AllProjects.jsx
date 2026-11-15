@@ -55,10 +55,11 @@ export default function AllProjects({ onBack }) {
           type="button"
           onClick={onBack}
           className="allProjectsBackBtn"
-          aria-label="Return to portfolio home"
+          aria-label="Back to portfolio"
+          title="Back to portfolio"
         >
-          <ArrowLeft size={15} />
-          <span>Back to Portfolio</span>
+          <ArrowLeft size={16} />
+          <span className="allProjectsBackText">Back to Portfolio</span>
         </button>
 
         {/* Neutral Meta Pill (Pulsing dot removed) */}
@@ -70,7 +71,8 @@ export default function AllProjects({ onBack }) {
       {/* Hero Section Header (Same design concept as Home's Works header) */}
       <div className="worksSectionHeader allProjectsSectionHeader">
         <h1 className="worksSectionTitle allProjectsTitle">
-          ALL PROJECTS
+          <span className="allProjectsTitleWord">ALL</span>{" "}
+          <span className="allProjectsTitleWord">PROJECTS</span>
         </h1>
         <div className="worksSectionMeta allProjectsMeta">
           <div className="worksMetaLabel">CATALOG & EXPERIMENTAL ARCHIVE</div>
@@ -168,6 +170,20 @@ export default function AllProjects({ onBack }) {
               const hasLinks =
                 (project.live && project.live !== "#") || (project.github && project.github !== "#");
 
+              const cardLink =
+                (project.live && project.live !== "#")
+                  ? project.live
+                  : (project.github && project.github !== "#" ? project.github : null);
+              const CardElement = cardLink ? "a" : "article";
+              const cardProps = cardLink
+                ? {
+                    href: cardLink,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    title: `View ${project.title}`,
+                  }
+                : {};
+
               return (
                 <MotionDiv
                   key={project.id || project.title}
@@ -178,8 +194,9 @@ export default function AllProjects({ onBack }) {
                   transition={{ duration: 0.35, delay: Math.min(index * 0.02, 0.25) }}
                   className="allProjectsCardMotion"
                 >
-                  <article
-                    className="allProjectsCard"
+                  <CardElement
+                    {...cardProps}
+                    className={`allProjectsCard ${cardLink ? "isClickable" : ""}`}
                     style={{
                       "--project-bg": project.accent || "#111116",
                     }}
@@ -214,61 +231,46 @@ export default function AllProjects({ onBack }) {
                         )}
                         <div className="allProjectsCardMeta">
                           <span className="allProjectsCardMetaBadge">PROJECT {String(index + 1).padStart(2, "0")}</span>
+                          {project.category && (
+                            <span className="allProjectsCardMetaBadge allProjectsCardCategoryBadge">
+                              {project.category}
+                            </span>
+                          )}
                           <span className="allProjectsCardMetaBadge">{project.year || "2026"}</span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Card Content Body */}
+                    {/* Card Content Body - Split Brutalist Layout (Matching Image 1 & 2) */}
                     <div className="allProjectsCardBody">
-                      {project.category && (
-                        <div className="allProjectsCardCategory">{project.category}</div>
-                      )}
-
-                      <div className="allProjectsCardInfo">
-                        <h3 className="allProjectsCardTitle">{project.title}</h3>
-                        {project.role && <p className="allProjectsCardRole">{project.role}</p>}
-                        <p className="allProjectsCardSummary">{project.summary}</p>
-                      </div>
-
-                      {project.tech && project.tech.length > 0 && (
-                        <div className="allProjectsCardTags">
-                          {project.tech.map((tech) => (
-                            <span key={tech} className="allProjectsCardTag">
-                              {tech}
+                      <div className="allProjectsCardBodyLeft">
+                        <h3 className="allProjectsCardTitle">
+                          {project.title.split(" ").map((word, wIdx) => (
+                            <span key={wIdx} className="allProjectsCardTitleWord">
+                              {word}
                             </span>
                           ))}
-                        </div>
-                      )}
+                        </h3>
+                      </div>
 
-                      {hasLinks && (
-                        <div className="allProjectsCardActions">
-                          {project.live && project.live !== "#" && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="allProjectsCardActionPrimary"
-                            >
-                              <span>Live Site</span>
-                              <ArrowUpRight size={13} />
-                            </a>
-                          )}
-                          {project.github && project.github !== "#" && (
-                            <a
-                              href={project.github}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="allProjectsCardActionSecondary"
-                            >
-                              <span>Repository</span>
-                              <ArrowUpRight size={13} />
-                            </a>
-                          )}
-                        </div>
-                      )}
+                      <div className="allProjectsCardBodyRight">
+                        {project.role && <p className="allProjectsCardRole">{project.role}</p>}
+                        {project.summary && (
+                          <p className="allProjectsCardSummary">{project.summary}</p>
+                        )}
+
+                        {project.tech && project.tech.length > 0 && (
+                          <div className="allProjectsCardTags">
+                            {project.tech.map((tech) => (
+                              <span key={tech} className="allProjectsCardTag">
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </article>
+                  </CardElement>
                 </MotionDiv>
               );
             })
