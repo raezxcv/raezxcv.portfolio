@@ -14,7 +14,7 @@ function scrollTo(id) {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-export default function Navbar({ activeSection, theme }) {
+export default function Navbar({ activeSection, theme, onViewAllProjects, onGoHome, isProjectsView }) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 240, damping: 36, mass: 0.6 });
   const progressScaleX = useTransform(progress, [0, 1], [0, 1]);
@@ -120,7 +120,13 @@ export default function Navbar({ activeSection, theme }) {
     label: id,
     ariaLabel: `Go to ${id} section`,
     link: `#${id}`,
-    onClick: () => scrollTo(id)
+    onClick: () => {
+      if (isProjectsView && onGoHome) {
+        onGoHome(id);
+      } else {
+        scrollTo(id);
+      }
+    }
   }));
 
   const socialItems = [
@@ -129,7 +135,7 @@ export default function Navbar({ activeSection, theme }) {
     { label: 'LinkedIn', link: SITE_META.linkedin }
   ];
 
-  const showHeader = activeSection !== "home" || isMobileViewport;
+  const showHeader = activeSection !== "home" || isMobileViewport || isProjectsView;
   const isLightNavSurface = isOverLightSection || activeSection === "works";
   const menuButtonPalette = {
     color: "#111111",
@@ -168,6 +174,7 @@ export default function Navbar({ activeSection, theme }) {
           displayItemNumbering={true}
           theme={theme}
           logoColor={logoColor}
+          onLogoClick={isProjectsView && onGoHome ? () => onGoHome("home") : undefined}
           menuButtonColor={menuButtonPalette.color}
           menuButtonBackgroundColor={menuButtonPalette.bg}
           menuButtonBorderColor={menuButtonPalette.border}

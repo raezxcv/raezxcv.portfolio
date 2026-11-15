@@ -23,6 +23,7 @@ export const StaggeredMenu = ({
   isFixed = false,
   accentColor = '#5227FF',
   closeOnClickAway = true,
+  onLogoClick,
   onMenuOpen,
   onMenuClose
 }) => {
@@ -412,18 +413,18 @@ export const StaggeredMenu = ({
                 width={110}
                 height={24}
                 style={{ cursor: 'pointer' }}
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onClick={onLogoClick || (() => window.scrollTo({ top: 0, behavior: 'smooth' }))}
               />
             )}
             {!logoUrl && (
               <span
                 className="brandMark"
                 style={{ fontSize: '1.6rem', color: logoColor, fontWeight: 'bold', transition: 'color 0.3s ease', cursor: 'pointer' }}
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onClick={onLogoClick || (() => window.scrollTo({ top: 0, behavior: 'smooth' }))}
                 role="button"
                 tabIndex={0}
                 aria-label="Go to home"
-                onKeyDown={(e) => e.key === 'Enter' && window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onKeyDown={(e) => e.key === 'Enter' && (onLogoClick ? onLogoClick() : window.scrollTo({ top: 0, behavior: 'smooth' }))}
               >r.</span>
             )}
           </div>

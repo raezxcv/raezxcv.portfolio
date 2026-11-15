@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { PROJECTS } from "../data/index.js";
+import { PROJECTS, FEATURED_PROJECTS } from "../data/index.js";
 
 const CARD_ROTATIONS = ["-5deg", "5deg", "-4deg"];
 const MotionH2 = motion.h2;
@@ -88,7 +88,8 @@ function ProjectCard({ project, index }) {
   );
 }
 
-export default function Works() {
+export default function Works({ onViewAllProjects }) {
+  const featuredList = FEATURED_PROJECTS && FEATURED_PROJECTS.length > 0 ? FEATURED_PROJECTS : PROJECTS;
   const stageRef = useRef(null);
   const trackRef = useRef(null);
   const [maxShift, setMaxShift] = useState(0);
@@ -230,9 +231,9 @@ export default function Works() {
       id="works"
       className="section worksSection worksSideScroll"
       style={{
-        "--works-count": PROJECTS.length,
-        "--works-stage-height": `${PROJECTS.length + 1}00vh`,
-        "--works-travel-height": `${PROJECTS.length - 1}00vh`,
+        "--works-count": featuredList.length,
+        "--works-stage-height": `${featuredList.length + 1}00vh`,
+        "--works-travel-height": `${featuredList.length - 1}00vh`,
       }}
     >
       <div className="worksSectionHeader">
@@ -269,7 +270,7 @@ export default function Works() {
               className="worksCarouselTrack"
               style={prefersReducedMotion || isMobile ? undefined : { x }}
             >
-              {PROJECTS.map((project, index) => (
+              {featuredList.map((project, index) => (
                 <ProjectCard key={project.id} project={project} index={index} />
               ))}
             </MotionDiv>
@@ -278,9 +279,21 @@ export default function Works() {
       </div>
 
       <div className="worksCta">
-        <a href="https://drive.google.com/drive/u/0/folders/13cSjCS0nFPL4FwnrkCrBagmpxbPrmdWw?fbclid=IwY2xjawPdksBleHRuA2FlbQIxMABicmlkETF1OHpSTFZablBPcnVUYm5rc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHq2K5WXcutLeNXFgZZZVZ5GYREht_hV6RySPKI5JGs8Ws3mt11bou9br8Ws__aem_ybWCwWpOX5e_M2Ug7oHg9w" className="outlineCtaWrapper">
+        <a 
+          href="#/projects" 
+          onClick={(e) => {
+            e.preventDefault();
+            if (onViewAllProjects) {
+              onViewAllProjects();
+            } else {
+              window.location.hash = "#/projects";
+            }
+          }} 
+          className="outlineCtaWrapper"
+          aria-label={`See all ${PROJECTS.length} works`}
+        >
           <div className="outlineCtaPill">
-            <span>SEE ALL WORKS</span>
+            <span>SEE ALL WORKS ({PROJECTS.length})</span>
           </div>
           <div className="outlineCtaCircle">
             <ArrowUpRight size={20} />
