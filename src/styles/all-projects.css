@@ -157,22 +157,27 @@ html[data-theme="light"] .allProjectsBackBtn:hover {
   .allProjectsSectionHeader {
     align-items: flex-start !important;
     text-align: left !important;
-    margin-bottom: 1.25rem !important;
+    margin-bottom: 1.5rem !important;
+    padding-top: 0.25rem !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
     overflow: visible !important;
   }
 
   .allProjectsTitle {
-    font-size: clamp(3.8rem, 16vw, 5.8rem) !important;
-    line-height: 0.84 !important;
+    font-family: 'Thunder', sans-serif !important;
+    font-size: clamp(5.4rem, 22.5vw, 7.8rem) !important;
+    line-height: 0.82 !important;
     transform: none !important;
     white-space: normal !important;
     word-break: normal !important;
     text-align: left !important;
     width: 100% !important;
     max-width: 100% !important;
-    letter-spacing: -0.01em !important;
+    letter-spacing: 0.01em !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    margin: 0 !important;
   }
 
   .allProjectsTitleWord {
@@ -257,6 +262,58 @@ html[data-theme="light"] .allProjectsBackBtn:hover {
   .allProjectsCardMetaBadge {
     font-size: 0.56rem !important;
     padding: 0.25rem 0.48rem !important;
+  }
+
+  .allProjectsCardCategoryBadge {
+    display: none !important;
+  }
+
+  .allProjectsCardBody {
+    padding: 1.35rem 1.25rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .allProjectsCardTitle {
+    font-size: clamp(2.4rem, 10vw, 3.4rem) !important;
+    line-height: 0.88 !important;
+    letter-spacing: 0.02em !important;
+    margin: 0 0 0.35rem 0 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    display: block !important;
+  }
+
+  .allProjectsCardSummary {
+    font-size: 0.86rem !important;
+    line-height: 1.55 !important;
+    color: rgba(255, 255, 255, 0.84) !important;
+    margin: 0 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+
+  .allProjectsCardLinks {
+    margin-top: 0.25rem !important;
+    gap: 1.2rem !important;
+  }
+
+  .allProjectsCardLinkOut {
+    font-size: 0.76rem !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+  }
+
+  .allProjectsCardDetails {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.45rem !important;
+    padding-top: 0.65rem !important;
+  }
+
+  .allProjectsCardTags {
+    justify-content: flex-start !important;
   }
 
   .footerRobotWrap {
@@ -618,12 +675,11 @@ html[data-theme="light"] .allProjectsFilterTab.active {
   text-transform: uppercase;
 }
 
-/* ── Card Body Panel: Split Brutalist Layout (Matching Image 1 & 2) ── */
+/* ── Card Body Panel: Clean, Unstacked Brutalist Layout ── */
 .allProjectsCardBody {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.15rem;
+  flex-direction: column;
+  gap: 0.85rem;
   padding: clamp(1.25rem, 2vw, 1.65rem);
   background: rgba(10, 10, 14, 0.95);
   backdrop-filter: blur(14px);
@@ -631,30 +687,26 @@ html[data-theme="light"] .allProjectsFilterTab.active {
   border: none !important;
   margin-top: auto;
   box-sizing: border-box;
-  min-height: auto;
-  overflow: visible;
 }
 
-.allProjectsCardBodyLeft {
-  flex: 1 1 52%;
-  min-width: 0;
+.allProjectsCardInfo {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
 .allProjectsCardTitle {
   font-family: 'Thunder', sans-serif;
-  font-size: clamp(2.3rem, 3.2vw, 3.6rem);
+  font-size: clamp(2.3rem, 2.8vw, 3.4rem);
   font-weight: 700;
   text-transform: uppercase;
   line-height: 0.88;
   letter-spacing: 0.01em;
   color: #ffffff;
   margin: 0;
-  padding-bottom: 0.25rem;
-  word-break: break-word;
-  overflow: visible;
+  white-space: normal;
+  word-break: normal;
+  display: block;
   transition: color var(--transition-base), text-shadow var(--transition-base);
 }
 
@@ -663,44 +715,69 @@ html[data-theme="light"] .allProjectsFilterTab.active {
   text-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
 }
 
-.allProjectsCardTitleWord {
-  display: block;
-  white-space: nowrap;
-  line-height: 0.88;
+.allProjectsCardSummary {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.allProjectsCardBodyRight {
-  flex: 1 1 48%;
-  min-width: 0;
+/* Links (Live Site ↗ / Repository ↗) */
+.allProjectsCardLinks {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-end;
-  text-align: right;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.35rem;
+}
+
+.allProjectsCardLinkOut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 0.15rem;
+  transition: all var(--transition-base);
+  width: fit-content;
+}
+
+.allProjectsCardLinkOut:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+  transform: translateX(2px);
+}
+
+.allProjectsCardDetails {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: auto;
+  flex-wrap: wrap;
 }
 
 .allProjectsCardRole {
   font-family: 'Syne', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.65);
   margin: 0;
   line-height: 1.35;
-}
-
-.allProjectsCardSummary {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.78rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.55);
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* Tech Tags */
@@ -709,7 +786,6 @@ html[data-theme="light"] .allProjectsFilterTab.active {
   flex-wrap: wrap;
   gap: 0.32rem;
   justify-content: flex-end;
-  margin-top: 0.15rem;
 }
 
 .allProjectsCardTag {
@@ -718,39 +794,12 @@ html[data-theme="light"] .allProjectsFilterTab.active {
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.26rem 0.55rem;
+  padding: 0.24rem 0.52rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.88);
   white-space: nowrap;
-}
-
-@media (max-width: 580px) {
-  .allProjectsCardBody {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.95rem;
-  }
-
-  .allProjectsCardBodyLeft {
-    width: 100%;
-  }
-
-  .allProjectsCardTitle {
-    font-size: clamp(2.4rem, 11vw, 3.4rem);
-  }
-
-  .allProjectsCardBodyRight {
-    width: 100%;
-    align-items: flex-start;
-    text-align: left;
-    gap: 0.5rem;
-  }
-
-  .allProjectsCardTags {
-    justify-content: flex-start;
-  }
 }
 
 /* Light Theme Adaptations */
@@ -783,6 +832,20 @@ html[data-theme="light"] .allProjectsCardRole {
 
 html[data-theme="light"] .allProjectsCardSummary {
   color: #444444;
+}
+
+html[data-theme="light"] .allProjectsCardLinkOut {
+  color: #111111;
+  border-bottom-color: rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="light"] .allProjectsCardLinkOut:hover {
+  color: #000000;
+  border-bottom-color: #000000;
+}
+
+html[data-theme="light"] .allProjectsCardDetails {
+  border-top-color: rgba(0, 0, 0, 0.08);
 }
 
 html[data-theme="light"] .allProjectsCardTag {

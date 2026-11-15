@@ -40,6 +40,7 @@ import beyondEarthLogo from "../assets/works-logo/BeyondEarthLogo.svg";
 import theQuietCityLogo from "../assets/works-logo/TheQuietCityLogo.svg";
 import theSundayTableLogo from "../assets/works-logo/TheSundayTableLogo.svg";
 import paperAndVowsLogo from "../assets/works-logo/PaperAndVowsLogo.svg";
+import kalawakanLogo from "../assets/works-logo/KalawakanLogo.svg";
 
 // New Projects Mockups
 import theFutureDepartmentMockup from "../assets/Mockups/TheFutureDepartmentMockup.png";
@@ -62,6 +63,7 @@ import beyondEarthMockup from "../assets/Mockups/BeyondEarthMockup.png";
 import theQuietCityMockup from "../assets/Mockups/TheQuietCityMockup.png";
 import theSundayTableMockup from "../assets/Mockups/TheSundayTableMockup.png";
 import paperAndVowsMockup from "../assets/Mockups/PaperAndVowsMockup.png";
+import kalawakanMockup from "../assets/Mockups/KalawakanMockup.png";
 
 export const SITE_META = {
   name: "Raely Ivan D. Reyes",
@@ -827,6 +829,32 @@ const RAW_PROJECTS = [
     btnBorder: "#D4AF37",
     btnHoverBg: "#631c2c",
     tone: "dark",
+  },
+  {
+    id: 32,
+    title: "KALAWAKAN",
+    category: "Experimental & Design",
+    summary: "Interactive 3D particle morphing cosmos with real-time hand tracking. Control 20,000 glowing particles to morph between Saturn, DNA, Robot, Dragon, and Galaxy.",
+    role: "Creative Technologist - 3D WebGL - Computer Vision",
+    tech: ["Three.js", "WebGL", "MediaPipe", "GLSL Shaders", "Computer Vision"],
+    live: "https://kalawakan.vercel.app/",
+    github: "#",
+    year: "2026",
+    logo: kalawakanLogo,
+    mockup: kalawakanMockup,
+    accent: "#080b18",
+    accent2: "#03040a",
+    highlight: "rgba(168, 85, 247, 0.4)",
+    borderColor: "rgba(168, 85, 247, 0.45)",
+    tagBg: "rgba(168, 85, 247, 0.18)",
+    tagColor: "#d8b4fe",
+    tagBorder: "rgba(168, 85, 247, 0.45)",
+    btnBg: "#7c3aed",
+    btnColor: "#ffffff",
+    btnBorder: "#a855f7",
+    btnHoverBg: "#6d28d9",
+    tone: "dark",
+    featured: false,
   },
 ];
 

@@ -241,34 +241,57 @@ export default function AllProjects({ onBack }) {
                       </div>
                     </div>
 
-                    {/* Card Content Body - Split Brutalist Layout (Matching Image 1 & 2) */}
+                    {/* Card Content Body - Horizontal Title, Clean Summary, and Live Link (Matching Screenshot) */}
                     <div className="allProjectsCardBody">
-                      <div className="allProjectsCardBodyLeft">
-                        <h3 className="allProjectsCardTitle">
-                          {project.title.split(" ").map((word, wIdx) => (
-                            <span key={wIdx} className="allProjectsCardTitleWord">
-                              {word}
-                            </span>
-                          ))}
-                        </h3>
-                      </div>
-
-                      <div className="allProjectsCardBodyRight">
-                        {project.role && <p className="allProjectsCardRole">{project.role}</p>}
+                      <div className="allProjectsCardInfo">
+                        <h3 className="allProjectsCardTitle">{project.title}</h3>
                         {project.summary && (
                           <p className="allProjectsCardSummary">{project.summary}</p>
                         )}
-
-                        {project.tech && project.tech.length > 0 && (
-                          <div className="allProjectsCardTags">
-                            {project.tech.map((tech) => (
-                              <span key={tech} className="allProjectsCardTag">
-                                {tech}
-                              </span>
-                            ))}
+                        {hasLinks && (
+                          <div className="allProjectsCardLinks">
+                            {project.live && project.live !== "#" && (
+                              <a
+                                href={project.live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="allProjectsCardLinkOut"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <span>Live Site</span>
+                                <ArrowUpRight size={13} />
+                              </a>
+                            )}
+                            {project.github && project.github !== "#" && (
+                              <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="allProjectsCardLinkOut"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <span>Repository</span>
+                                <ArrowUpRight size={13} />
+                              </a>
+                            )}
                           </div>
                         )}
                       </div>
+
+                      {(project.role || (project.tech && project.tech.length > 0)) && (
+                        <div className="allProjectsCardDetails">
+                          {project.role && <p className="allProjectsCardRole">{project.role}</p>}
+                          {project.tech && project.tech.length > 0 && (
+                            <div className="allProjectsCardTags">
+                              {project.tech.map((tech) => (
+                                <span key={tech} className="allProjectsCardTag">
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </CardElement>
                 </MotionDiv>
