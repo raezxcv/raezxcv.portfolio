@@ -220,7 +220,11 @@ export default function AllProjects({ onBack }) {
                       {/* Floating Top Bar: Logo (left) and Clean Metadata Badges (right) */}
                       <div className="allProjectsCardTopRow">
                         {project.logo && (
-                          <div className="allProjectsCardLogoWrap" title={`${project.title} logo`}>
+                          <div
+                            className={`allProjectsCardLogoWrap ${project.logoBg ? "hasCustomLogoBg" : ""}`}
+                            style={project.logoBg ? { background: project.logoBg } : undefined}
+                            title={`${project.title} logo`}
+                          >
                             <img
                               src={project.logo}
                               alt={`${project.title} logo`}

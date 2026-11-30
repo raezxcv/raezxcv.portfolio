@@ -37,7 +37,8 @@ function ProjectCard({ project, index }) {
           <img
             src={project.logo}
             alt={`${project.title} logo`}
-            className="worksProjectLogoOverlay"
+            className={`worksProjectLogoOverlay ${project.logoBg ? "hasCustomLogoBg" : ""}`}
+            style={project.logoBg ? { background: project.logoBg } : undefined}
             loading="lazy"
           />
         )}

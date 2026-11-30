@@ -633,6 +633,16 @@ html[data-theme="light"] .allProjectsFilterTab.active {
   flex-shrink: 0;
 }
 
+.allProjectsCardLogoWrap.hasCustomLogoBg {
+  background: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+.allProjectsCardLogoWrap.hasCustomLogoBg .allProjectsCardLogo {
+  filter: none !important;
+}
+
 .allProjectsCardLogo {
   width: 100%;
   height: 100%;

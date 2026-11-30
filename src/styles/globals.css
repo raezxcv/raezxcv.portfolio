@@ -5732,6 +5732,12 @@ body {
   pointer-events: none;
 }
 
+.worksProjectLogoOverlay.hasCustomLogoBg {
+  background: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
 .worksProjectMeta {
   position: absolute;
   top: clamp(0.85rem, 1.8vw, 1.4rem);
@@ -5756,30 +5762,32 @@ body {
 }
 
 .worksProjectMockupWrap {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  overflow: hidden;
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
 }
 
 .worksProjectMockup {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
-  object-position: center;
-  filter: none;
-  border-radius: 0;
-  pointer-events: none;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  filter: none !important;
+  border-radius: 0 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* ── Bottom Body Panel (30% height proportion - Optimized Composite Layer) ── */
